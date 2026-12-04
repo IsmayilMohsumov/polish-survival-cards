@@ -183,6 +183,17 @@
   .fan .pcard__pl { padding: 6px 8px; gap: 6px; }
   .fan .c2 { left: 25%; rotate: -1deg; bottom: 4%; --c: var(--teal); }
   .fan .c3 { left: 50%; rotate: 7deg; --c: var(--mustard); --c-ink: var(--mustard-ink); }
+  /* Hover or focus a card: it straightens, lifts and comes forward to be read. */
+  .fan .pcard {
+    cursor: pointer;
+    transition: scale 320ms var(--sc-ease-out), rotate 320ms var(--sc-ease-out), translate 320ms var(--sc-ease-out), box-shadow 320ms var(--sc-ease-out);
+  }
+  .fan .pcard:is(:hover, :focus-visible) {
+    z-index: 5; scale: 1.32; rotate: 0deg; translate: 0 -10%;
+    box-shadow: 0 10px 20px hsl(var(--sc-shadow-color) / .22), 0 40px 70px -20px hsl(var(--sc-shadow-color) / .5);
+  }
+  .fan:has(.pcard:is(:hover, :focus-visible)) .pcard:not(:hover, :focus-visible) { scale: .96; }
+  @media (prefers-reduced-motion: reduce) { .fan .pcard { transition: none; } }
   .foot {
     position: absolute; z-index: 31; left: var(--sc-gutter); right: var(--sc-gutter); bottom: var(--sc-4);
     display: flex; justify-content: space-between; gap: var(--sc-4);
@@ -479,19 +490,19 @@
             <svg viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M0 70V40h14V28h8v12h12V18h6v-8h4v8h6v22h16V30h10v-8h3v8h10v10h18V24h8V8h2v16h8v16h14V34h12v6h14V26h10v14h12v30z" fill="#D42A2A"/><path d="M0 70V54h200v16z" fill="#C02323"/></svg>
           </div>
           <div class="fan">
-            <article class="pcard c1">
+            <article class="pcard c1" tabindex="0">
               <div class="pcard__head"><span class="pcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M9 3v6M5 3v6M17 21V3c-2 1-3 4-3 8h3"/></svg></span><span class="pcard__cat">Restoran</span></div>
               <div class="pcard__rule"></div>
               <div class="pcard__pl"><b>Stolik dla dwóch, proszę.</b><span>Stolik dla dvuh, proşe.</span></div>
               <div class="pcard__az">İki kişilik masa, lütfen.</div>
             </article>
-            <article class="pcard c2">
+            <article class="pcard c2" tabindex="0">
               <div class="pcard__head"><span class="pcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z"/></svg></span><span class="pcard__cat">Doktor</span></div>
               <div class="pcard__rule"></div>
               <div class="pcard__pl"><b>Potrzebuję pomocy.</b><span>Potşebuye pomotsı.</span></div>
               <div class="pcard__az">Yardıma ihtiyacım var.</div>
             </article>
-            <article class="pcard c3">
+            <article class="pcard c3" tabindex="0">
               <div class="pcard__head"><span class="pcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3l9 8h-3v9h-4.5v-5.5h-3V20H6v-9H3z"/></svg></span><span class="pcard__cat">Ev</span></div>
               <div class="pcard__rule"></div>
               <div class="pcard__pl"><b>Ile wynosi czynsz?</b><span>İle vınoşi çınş?</span></div>
