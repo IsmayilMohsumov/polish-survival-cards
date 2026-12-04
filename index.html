@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polish Survival Cards · Polonya'da günlük hayat için</title>
+<meta name="description" content="Polonya'da zor anda ihtiyacın olan cümle cebinde: Lehçe, okunuşu ve Türkçe anlamıyla kartlar.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23D42A2A'/><rect x='9' y='7' width='14' height='18' rx='3' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas:     #F3F0EB;
+    --sc-surface:    #FFFFFF;
+    --sc-ink:        #1D1A18;
+    --sc-ink-soft:   #5B544D;
+    --sc-accent:     #D42A2A;
+    --sc-accent-ink: #FFFFFF;
+    --sc-font-display: "Archivo", system-ui, sans-serif;
+    --sc-font-text:    "Inter", system-ui, sans-serif;
+    --sc-shadow-color: 25 25% 20%;
+
+    --teal: #1E8378;
+    --mustard: #E2A91C;
+    --mustard-ink: #3A2A05;
+  }
+  body { background: var(--sc-canvas); color: var(--sc-ink); }
+  .sc-display { font-stretch: 82%; font-weight: 800; }
+
+  /* ---------------------------------------------------------- chrome -- */
+  .bar {
+    position: fixed; inset: 0 0 auto 0; z-index: var(--sc-z-chrome);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: var(--sc-3) var(--sc-gutter);
+    pointer-events: none;
+  }
+  .bar > * { pointer-events: auto; }
+  .mark {
+    display: inline-flex; align-items: center; gap: var(--sc-2);
+    font-family: var(--sc-font-display); font-stretch: 78%; font-weight: 800;
+    font-size: var(--sc-t-base); letter-spacing: 0.01em; text-decoration: none;
+    text-transform: uppercase;
+  }
+  .mark i { width: 14px; height: 18px; border-radius: 3px; background: var(--sc-accent); display: block; box-shadow: 4px 0 0 -1px var(--sc-ink); }
+  .btn {
+    display: inline-flex; align-items: center; gap: var(--sc-2);
+    min-height: 44px; padding: 0 var(--sc-5);
+    border-radius: var(--sc-r-pill);
+    background: var(--sc-accent); color: var(--sc-accent-ink);
+    font-weight: 600; text-decoration: none;
+    box-shadow: var(--sc-e2);
+    transition: background var(--sc-d-fast) var(--sc-ease-out);
+  }
+  .btn:hover { background: #B92020; }
+  .btn--sm { min-height: 40px; padding: 0 var(--sc-4); font-size: var(--sc-t-sm); }
+
+  /* ----------------------------------------------------------- world -- */
+  .world { background: var(--sc-canvas); }
+  .cam { position: absolute; inset: 0; transform-origin: 50% 40%; will-change: transform, filter; }
+  .cam svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .layer { position: absolute; inset: 0; transform-origin: 50% 40%; will-change: transform; }
+
+  .veil {
+    position: absolute; inset: 0; pointer-events: none; z-index: 4;
+    background: radial-gradient(120% 90% at 50% 40%, transparent 35%, rgba(20,16,14,.78) 100%);
+    opacity: 0;
+  }
+  .fade-close { position: absolute; inset: 0; z-index: 5; background: var(--sc-canvas); opacity: 0; pointer-events: none; }
+
+  /* Story copy: left column on desktop, scrim behind it so it never fights the room. */
+  .scrim-left {
+    position: absolute; inset: 0; z-index: 6; pointer-events: none;
+    background: linear-gradient(90deg, color-mix(in oklab, var(--sc-canvas) 94%, transparent) 0%, color-mix(in oklab, var(--sc-canvas) 80%, transparent) 30%, transparent 52%);
+  }
+  .story {
+    position: absolute; z-index: 20;
+    left: var(--sc-gutter); top: 50%; translate: 0 -50%;
+    width: min(30rem, 40vw);
+  }
+  .story > * + * { margin-top: var(--sc-4); }
+  .story h1, .story h2 { margin: 0; line-height: var(--sc-leading-tight); letter-spacing: var(--sc-track-tight); }
+  .story .sc-display--lg { font-size: clamp(2.2rem, 1.6rem + 2.6vw, 4rem); }
+  .story p { margin: 0; color: var(--sc-ink-soft); font-size: var(--sc-t-lg); line-height: 1.5; max-width: 34ch; }
+  .kicker { font-size: var(--sc-t-sm); font-weight: 600; letter-spacing: var(--sc-track-wide); text-transform: uppercase; color: var(--sc-accent); }
+  .beat { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--sc-4); }
+
+  /* Speech */
+  .bubble {
+    position: absolute; z-index: 15;
+    padding: var(--sc-3) var(--sc-5);
+    border-radius: 22px;
+    background: var(--sc-surface); color: var(--sc-ink);
+    box-shadow: var(--sc-e3), var(--sc-edge);
+    font-family: var(--sc-font-display); font-stretch: 85%; font-weight: 700;
+    font-size: clamp(1.25rem, 0.9rem + 1.3vw, 2rem); line-height: 1.15;
+    white-space: nowrap;
+  }
+  .bubble small { display: block; margin-top: 6px; font-family: var(--sc-font-text); font-weight: 500; font-size: var(--sc-t-sm); color: var(--teal); font-stretch: 100%; }
+  .bubble--her { left: calc(50% + clamp(60px, 7vw, 120px)); top: 14%; border-bottom-left-radius: 6px; }
+  .bubble--her::before {
+    content: "Kasiyer"; position: absolute; top: -1.6em; left: 4px;
+    font: 600 var(--sc-t-xs)/1 var(--sc-font-text); letter-spacing: var(--sc-track-wide); text-transform: uppercase; color: var(--sc-ink-soft);
+  }
+  .bubble--me { left: 58%; top: 38%; background: var(--sc-accent); color: var(--sc-accent-ink); border-bottom-right-radius: 6px; }
+  .gloss { opacity: 0; }
+
+  /* The buyer: in profile, on our side of the counter, facing the cashier. */
+  .buyer {
+    position: absolute; z-index: 5; right: 3vw; bottom: 0;
+    height: 76svh; aspect-ratio: 300 / 560;
+    opacity: 0; will-change: transform, opacity; pointer-events: none;
+  }
+  .buyer svg { width: 100%; height: 100%; overflow: visible; }
+  .thought {
+    position: absolute; z-index: 15; left: 55%; top: 31%;
+    max-width: 17rem; padding: var(--sc-4) var(--sc-5);
+    border-radius: 28px; background: var(--sc-surface);
+    box-shadow: var(--sc-e3), var(--sc-edge);
+    font-size: var(--sc-t-lg); line-height: 1.35; color: var(--sc-ink);
+  }
+  .thought::before, .thought::after {
+    content: ""; position: absolute; border-radius: 50%; background: var(--sc-surface); box-shadow: var(--sc-e1);
+  }
+  .thought::before { width: 18px; height: 18px; right: -16px; top: 14px; }
+  .thought::after  { width: 10px; height: 10px; right: -32px; top: 2px; }
+  .thought b { display: block; font: 800 1.6rem/1 var(--sc-font-display); color: var(--sc-accent); margin-bottom: 6px; letter-spacing: .1em; }
+
+  /* The phrase card, drawn from the prototype */
+  .holder { position: absolute; z-index: 16; left: 62%; bottom: 0; width: clamp(240px, 24vw, 340px); translate: -50% 0; perspective: 900px; opacity: 0; will-change: transform, opacity; }
+  .pcard {
+    aspect-ratio: 5 / 7.4; border-radius: 22px; overflow: hidden;
+    background: var(--sc-surface);
+    box-shadow: 0 6px 14px hsl(var(--sc-shadow-color) / .25), 0 30px 60px -18px hsl(var(--sc-shadow-color) / .45), inset 0 1px 0 #fff;
+    display: flex; flex-direction: column;
+    --c: var(--sc-accent); --c-ink: #fff;
+  }
+  .pcard__head { display: flex; align-items: center; gap: 12px; padding: 18px 18px 12px; }
+  .pcard__icon { width: 44px; height: 44px; border-radius: 50%; background: var(--c); display: grid; place-items: center; flex: none; }
+  .pcard__icon svg { width: 24px; height: 24px; }
+  .pcard__cat { font: 800 1.05rem/1 var(--sc-font-display); font-stretch: 80%; letter-spacing: 0.04em; color: var(--c); text-transform: uppercase; }
+  .pcard__rule { height: 3px; margin: 0 18px; background: var(--c); border-radius: 2px; }
+  .pcard__pl { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 10px 16px; gap: 10px; }
+  .pcard__pl b { font: 800 clamp(1.5rem, 1rem + 1.4vw, 2.1rem)/1.1 var(--sc-font-display); font-stretch: 85%; letter-spacing: -0.01em; color: var(--sc-ink); }
+  .pcard__pl span { font-size: 0.95rem; color: #6B635B; }
+  .pcard__az { background: var(--c); color: var(--c-ink); text-align: center; padding: 18px 14px 22px; font: 700 clamp(1.05rem, .9rem + .5vw, 1.3rem)/1.2 var(--sc-font-display); font-stretch: 90%; }
+
+  /* ----------------------------------------------------------- close -- */
+  .close {
+    position: absolute; inset: 0; z-index: 30;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: var(--sc-7);
+    padding: 88px var(--sc-gutter) 72px;
+    opacity: 0; visibility: hidden;
+  }
+  .close__copy > * + * { margin-top: var(--sc-5); }
+  .close h2 { margin: 0; font-size: clamp(2.3rem, 1.4rem + 3.2vw, 4.6rem); line-height: 1.02; letter-spacing: var(--sc-track-tight); max-width: 14ch; }
+  .close p { margin: 0; font-size: var(--sc-t-lg); line-height: 1.5; color: var(--sc-ink-soft); max-width: 36ch; }
+  .close .sc-label { font-size: var(--sc-t-sm); font-weight: 600; letter-spacing: var(--sc-track-wide); text-transform: uppercase; color: var(--sc-accent); }
+  .table { position: relative; height: min(62svh, 520px); }
+  .box {
+    position: absolute; left: 0; top: 0; width: 40%; aspect-ratio: 5 / 7; z-index: 1;
+    background: #fff; border-radius: 10px; overflow: hidden;
+    box-shadow: 10px 14px 0 -4px #C02323, var(--sc-e3);
+    display: flex; flex-direction: column; padding: 9% 9% 0;
+    rotate: -3deg;
+  }
+  .box b { font: 800 clamp(1.8rem, 1rem + 2.4vw, 3.3rem)/0.9 var(--sc-font-display); font-stretch: 90%; color: var(--sc-accent); }
+  .box em { font: 800 clamp(1.05rem, .7rem + 1.1vw, 1.8rem)/1 var(--sc-font-display); font-stretch: 70%; font-style: normal; color: var(--sc-ink); margin-top: 6px; }
+  .box hr { border: 0; height: 2px; background: var(--sc-accent); margin: 12px 0 10px; }
+  .box small { font-size: clamp(.7rem, .6rem + .3vw, .9rem); color: var(--sc-ink); }
+  .box svg { margin-top: auto; width: calc(100% + 22%); margin-left: -11%; }
+  .fan { position: absolute; z-index: 2; right: 0; bottom: 0; width: 72%; height: 86%; }
+  .fan .pcard { position: absolute; bottom: 0; width: 50%; border-radius: 16px; transform-origin: 50% 100%; }
+  .fan .pcard__head { padding: 12px 12px 8px; gap: 8px; }
+  .fan .pcard__icon { width: 30px; height: 30px; }
+  .fan .pcard__icon svg { width: 16px; height: 16px; }
+  .fan .pcard__cat { font-size: .8rem; }
+  .fan .pcard__rule { margin: 0 12px; height: 2px; }
+  .fan .pcard__pl b { font-size: clamp(1rem, .7rem + .8vw, 1.35rem); }
+  .fan .pcard__pl span { font-size: .72rem; }
+  .fan .pcard__az { font-size: clamp(.8rem, .65rem + .4vw, 1rem); padding: 10px 8px 14px; }
+  .fan .c1 { left: 0; rotate: -9deg; }
+  .fan .pcard__pl { padding: 6px 8px; gap: 6px; }
+  .fan .c2 { left: 25%; rotate: -1deg; bottom: 4%; --c: var(--teal); }
+  .fan .c3 { left: 50%; rotate: 7deg; --c: var(--mustard); --c-ink: var(--mustard-ink); }
+  .foot {
+    position: absolute; z-index: 31; left: var(--sc-gutter); right: var(--sc-gutter); bottom: var(--sc-4);
+    display: flex; justify-content: space-between; gap: var(--sc-4);
+    font-size: var(--sc-t-xs); color: var(--sc-ink-soft);
+    opacity: 0; visibility: hidden;
+  }
+
+  /* ---------------------------------------------------------- mobile -- */
+  @media (max-width: 860px) {
+    .buyer { height: 58svh; right: -92px; bottom: 6svh; }
+    .thought { left: var(--sc-gutter); top: 45svh; max-width: 58vw; font-size: var(--sc-t-base); padding: var(--sc-3) var(--sc-4); }
+    .thought b { font-size: 1.25rem; }
+    .scrim-left { background: linear-gradient(to top, color-mix(in oklab, var(--sc-canvas) 97%, transparent) 0%, color-mix(in oklab, var(--sc-canvas) 90%, transparent) 30%, transparent 46%); }
+    .story { top: auto; bottom: 28px; translate: none; width: auto; right: var(--sc-gutter); height: 34svh; }
+    .beat { justify-content: flex-end; gap: var(--sc-3); }
+    .story .sc-display--lg { font-size: clamp(1.9rem, 1.2rem + 3.5vw, 2.6rem); }
+    .story p { font-size: var(--sc-t-base); }
+    .cam, .layer { transform-origin: 50% 34%; }
+    .bubble { font-size: 1.15rem; padding: 10px 16px; }
+    .bubble--her { left: auto; right: 14px; top: 13svh; }
+    .bubble--me { left: var(--sc-gutter); top: 47svh; }
+    .holder { left: 50%; width: min(56vw, 230px); bottom: auto; top: 22svh; }
+    .close { grid-template-columns: 1fr; align-content: start; gap: var(--sc-5); padding-top: 76px; padding-bottom: 56px; }
+    .close h2 { font-size: clamp(1.9rem, 1.3rem + 3vw, 2.6rem); }
+    .close p { font-size: var(--sc-t-base); }
+    .table { height: 46svh; }
+    /* Phone: the box sits back and small, the cards come forward and get the width. */
+    .box { width: min(38%, 16svh); left: 6%; padding: 8% 7% 0; box-shadow: 6px 9px 0 -3px #C02323, var(--sc-e2); }
+    .box b { font-size: 1.5rem; }
+    .box em { font-size: .9rem; }
+    .box hr { margin: 8px 0 6px; }
+    .box small { font-size: .62rem; }
+    .fan { width: 94%; right: 3%; height: 62%; }
+    .fan .pcard { width: 34.5%; }
+    .fan .c1 { left: 0; rotate: -6deg; }
+    .fan .c2 { left: 32.75%; rotate: 0deg; bottom: 5%; }
+    .fan .c3 { left: 65.5%; rotate: 5deg; }
+    .fan .pcard__head { padding: 9px 9px 6px; gap: 6px; }
+    .fan .pcard__icon { width: 24px; height: 24px; }
+    .fan .pcard__icon svg { width: 13px; height: 13px; }
+    .fan .pcard__cat { font-size: clamp(.66rem, 2.1vw, .85rem); }
+    .fan .pcard__rule { margin: 0 9px; }
+    .fan .pcard__pl { padding: 4px 6px; gap: 4px; }
+    .fan .pcard__pl b { font-size: clamp(.9rem, 3.3vw, 1.4rem); }
+    .fan .pcard__pl span { font-size: clamp(.62rem, 2vw, .85rem); }
+    .fan .pcard__az { font-size: clamp(.7rem, 2.5vw, 1.05rem); padding: 8px 6px 10px; }
+    .foot { bottom: 10px; }
+    .foot span + span { display: none; }
+    .close .sc-label { display: none; }
+  }
+  @media (max-width: 860px) and (max-height: 700px) { .table { height: 33svh; } .close p { display: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cam, .layer, .holder, .buyer { transform: none !important; filter: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<span data-sc-progress></span>
+
+<header class="bar">
+  <a class="mark" href="#top"><i aria-hidden="true"></i>Survival Cards</a>
+  <a class="btn btn--sm" href="#order">Sipariş ver</a>
+</header>
+
+<main id="top">
+  <section class="world" id="cafe" data-sc-act="pin" data-sc-span="9" aria-label="Varşova'da bir kahve siparişi">
+    <div data-sc-stage>
+
+      <div class="cam" id="cam" aria-hidden="true">
+        <!-- Plane 1: the back wall. Window onto Warsaw, shelves, the menu board. -->
+        <div class="layer" id="L-bg">
+          <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMin slice">
+            <rect width="1600" height="1000" fill="#EDE7DF"/>
+            <rect y="0" width="1600" height="70" fill="#E4DDD3"/>
+            <!-- window -->
+            <rect x="70" y="120" width="460" height="470" rx="6" fill="#FFFFFF"/>
+            <rect x="88" y="138" width="424" height="434" fill="#DCE7EC"/>
+            <g fill="#C3D3DA">
+              <rect x="110" y="420" width="60" height="152"/><rect x="180" y="380" width="44" height="192"/>
+              <rect x="235" y="440" width="70" height="132"/>
+              <!-- Palace of Culture silhouette -->
+              <rect x="320" y="330" width="96" height="242"/><rect x="336" y="270" width="64" height="70"/>
+              <rect x="350" y="220" width="36" height="60"/><rect x="364" y="170" width="8" height="56"/>
+              <rect x="300" y="430" width="136" height="142"/>
+              <rect x="445" y="400" width="50" height="172"/>
+            </g>
+            <rect x="296" y="138" width="10" height="434" fill="#FFFFFF"/>
+            <rect x="88" y="352" width="424" height="10" fill="#FFFFFF"/>
+            <!-- pendant lamps -->
+            <g>
+              <line x1="660" y1="0" x2="660" y2="150" stroke="#2A2624" stroke-width="3"/>
+              <path d="M610 190a50 50 0 0 1 100 0z" fill="#2A2624"/><ellipse cx="660" cy="192" rx="34" ry="6" fill="#FFE8B0"/>
+              <line x1="940" y1="0" x2="940" y2="120" stroke="#2A2624" stroke-width="3"/>
+              <path d="M890 160a50 50 0 0 1 100 0z" fill="#2A2624"/><ellipse cx="940" cy="162" rx="34" ry="6" fill="#FFE8B0"/>
+            </g>
+            <!-- shelves behind the cashier -->
+            <g>
+              <rect x="600" y="300" width="400" height="10" fill="#B8936B"/>
+              <rect x="600" y="410" width="400" height="10" fill="#B8936B"/>
+              <g fill="#FFFFFF"><rect x="618" y="252" width="34" height="48" rx="4"/><rect x="660" y="262" width="30" height="38" rx="4"/><rect x="944" y="250" width="36" height="50" rx="4"/></g>
+              <g fill="#D42A2A"><rect x="700" y="256" width="28" height="44" rx="3"/></g>
+              <g fill="#8C7A68"><rect x="890" y="270" width="44" height="30" rx="5"/><rect x="620" y="370" width="50" height="40" rx="5"/><rect x="930" y="362" width="52" height="48" rx="5"/></g>
+              <g fill="#1E8378"><circle cx="870" cy="392" r="18"/></g>
+            </g>
+            <!-- menu board -->
+            <rect x="1070" y="110" width="430" height="330" rx="10" fill="#2A2624"/>
+            <g font-family="Archivo, sans-serif" fill="#F3F0EB">
+              <text x="1110" y="175" font-size="40" font-weight="800" letter-spacing="2">KAWA</text>
+              <g font-size="25" font-weight="500" fill="#D9D2C8">
+                <text x="1110" y="230">Espresso</text><text x="1110" y="272">Americano</text>
+                <text x="1110" y="314">Latte</text><text x="1110" y="356">Cappuccino</text><text x="1110" y="398">Flat white</text>
+              </g>
+              <line x1="1110" y1="192" x2="1460" y2="192" stroke="#D42A2A" stroke-width="3"/>
+            </g>
+            <!-- plant -->
+            <g><rect x="1510" y="520" width="56" height="70" rx="6" fill="#FFFFFF"/><path d="M1538 520c-30-60-10-110 0-130 10 20 30 70 0 130z M1538 520c-50-30-60-70-58-90 20 8 50 40 58 90z M1538 520c50-30 60-70 58-90-20 8-50 40-58 90z" fill="#1E8378"/></g>
+          </svg>
+        </div>
+
+        <!-- Plane 2: the cashier and the machine. -->
+        <div class="layer" id="L-mid">
+          <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMin slice">
+            <!-- espresso machine -->
+            <g>
+              <rect x="380" y="500" width="250" height="200" rx="14" fill="#B9BEC2"/>
+              <rect x="380" y="500" width="250" height="40" rx="14" fill="#9DA3A8"/>
+              <rect x="420" y="570" width="40" height="60" rx="6" fill="#2A2624"/><rect x="550" y="570" width="40" height="60" rx="6" fill="#2A2624"/>
+              <circle cx="505" cy="600" r="22" fill="#F3F0EB"/><circle cx="505" cy="600" r="8" fill="#D42A2A"/>
+            </g>
+            <!-- cashier -->
+            <g id="cashier">
+              <path d="M650 760c0-150 60-250 150-250s150 100 150 250z" fill="#2E3A39"/>
+              <path d="M735 560h130l20 200H715z" fill="#F3F0EB" opacity=".14"/>
+              <rect x="776" y="460" width="48" height="60" rx="16" fill="#E3B48F"/>
+              <circle cx="800" cy="400" r="66" fill="#EBC09B"/>
+              <path d="M734 398c-4-58 30-96 70-96 44 0 74 36 66 92-18-30-46-44-74-46-24 0-46 18-62 50z" fill="#3B2A22"/>
+              <path d="M862 360c22 10 34 40 26 74l-16-6c4-24 0-46-10-68z" fill="#3B2A22"/>
+              <circle cx="778" cy="410" r="6" fill="#2A2624"/><circle cx="826" cy="410" r="6" fill="#2A2624"/>
+              <path id="mouth-flat" d="M786 442h30" stroke="#8A4B3A" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <path id="mouth-smile" d="M782 438q19 18 38 0" stroke="#8A4B3A" stroke-width="5" stroke-linecap="round" fill="none" opacity="0"/>
+              <!-- name tag -->
+              <rect x="840" y="590" width="56" height="20" rx="4" fill="#FFFFFF"/><rect x="846" y="597" width="30" height="6" rx="3" fill="#D42A2A"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Plane 3: the counter at your chest, the terminal, the cup. -->
+        <div class="layer" id="L-fg">
+          <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMin slice">
+            <rect x="-200" y="700" width="2000" height="40" fill="#D8C2A3"/>
+            <rect x="-200" y="736" width="2000" height="8" fill="#B8936B"/>
+            <rect x="-200" y="744" width="2000" height="400" fill="#E6DED3"/>
+            <g fill="#DCD3C6"><rect x="-200" y="800" width="2000" height="4"/><rect x="-200" y="880" width="2000" height="4"/></g>
+            <!-- payment terminal -->
+            <g id="terminal" transform="translate(-380 0)">
+              <path d="M1030 720l20-170h130l20 170z" fill="#2A2624"/>
+              <rect x="1068" y="566" width="94" height="66" rx="6" fill="#DDE8E4"/>
+              <text id="term-text" x="1115" y="607" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="600" fill="#1D1A18">PLN</text>
+              <path id="term-ok" d="M1094 600l14 14 26-28" stroke="#1E8378" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+              <g fill="#5B544D"><circle cx="1090" cy="660" r="7"/><circle cx="1115" cy="660" r="7"/><circle cx="1140" cy="660" r="7"/><circle cx="1090" cy="686" r="7"/><circle cx="1115" cy="686" r="7"/><circle cx="1140" cy="686" r="7"/></g>
+            </g>
+            <!-- coffee, arrives at the end -->
+            <g id="cup" opacity="0" transform="translate(290 0)">
+              <ellipse cx="620" cy="716" rx="70" ry="12" fill="#C9B79F"/>
+              <path d="M570 600h100l-10 110a12 12 0 0 1-12 10h-56a12 12 0 0 1-12-10z" fill="#FFFFFF"/>
+              <rect x="566" y="588" width="108" height="20" rx="5" fill="#F3F0EB"/>
+              <rect x="572" y="640" width="96" height="40" fill="#D42A2A"/>
+              <path d="M604 560c-10-14 10-22 0-38M632 560c-10-14 10-22 0-38" stroke="#B8A995" stroke-width="5" fill="none" stroke-linecap="round"/>
+            </g>
+            <!-- tip jar -->
+            <g><rect x="250" y="630" width="80" height="80" rx="10" fill="#FFFFFF" opacity=".7"/><text x="290" y="678" text-anchor="middle" font-family="Archivo, sans-serif" font-size="20" font-weight="700" fill="#5B544D">TIPS</text></g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="veil" id="veil" aria-hidden="true"></div>
+
+      <!-- Words as she says them, and as your panic hears them. -->
+      <p class="bubble bubble--her" data-sc-cue="0.15 0.80 0.1 0.06" aria-label="Kasiyer: Kartą czy gotówką? (Kartla mı, nakit mi?)">
+        <span aria-hidden="true">Kartą czy gotówką?</span>
+        <small class="gloss" id="her-gloss" aria-hidden="true">Kartla mı, nakit mi?</small>
+      </p>
+      <p class="bubble bubble--her" data-sc-cue="0.81 0.90 0.2 0.15" aria-label="Kasiyer: Dziękuję! Miłego dnia! (Teşekkür ederim! İyi günler!)">
+        <span aria-hidden="true">Dziękuję! Miłego dnia!</span>
+        <small aria-hidden="true">Teşekkür ederim! İyi günler!</small>
+      </p>
+      <p class="bubble bubble--me" data-sc-cue="0.785 0.895 0.2 0.15" aria-label="Müşteri: Kartą, proszę.">Kartą, proszę.</p>
+
+      <!-- The buyer. Confused, then reaches for the card, then answers. -->
+      <div class="buyer" id="buyer" aria-hidden="true">
+        <svg viewBox="0 0 300 560">
+          <g id="b-q" fill="#D42A2A" font-family="Archivo, sans-serif" font-weight="800" opacity="0">
+            <text x="96" y="78" font-size="58">?</text>
+            <text x="150" y="48" font-size="40">?</text>
+            <text x="200" y="84" font-size="32">?</text>
+          </g>
+          <path d="M38 560C40 420 62 330 150 312c88 18 112 108 116 248z" fill="#3E5C76"/>
+          <rect x="128" y="228" width="48" height="96" rx="16" fill="#E2B08C"/>
+          <path d="M112 300c24 18 64 18 86 0l8 30c-30 20-72 20-102 0z" fill="#D42A2A"/>
+          <circle cx="160" cy="172" r="72" fill="#EDC3A0"/>
+          <path d="M92 158q-20 20 2 36z" fill="#EDC3A0"/>
+          <ellipse cx="186" cy="178" rx="12" ry="17" fill="#DFA67E"/>
+          <path d="M96 138c2-58 58-78 104-58 44 20 48 92 24 132-6-30-16-48-34-58-30-16-64-18-94-16z" fill="#4A3428"/>
+          <circle cx="116" cy="166" r="6" fill="#2A2624"/>
+          <path id="b-brow" d="M104 146h24" stroke="#4A3428" stroke-width="6" stroke-linecap="round"/>
+          <path id="b-brow-up" d="M104 148l24-12" stroke="#4A3428" stroke-width="6" stroke-linecap="round" opacity="0"/>
+          <path id="b-mouth" d="M102 206h18" stroke="#8A4B3A" stroke-width="5" stroke-linecap="round"/>
+          <path id="b-mouth-wave" d="M100 208q5-6 10 0t10 0" stroke="#8A4B3A" stroke-width="5" stroke-linecap="round" fill="none" opacity="0"/>
+          <path id="b-mouth-talk" d="M98 200q12 18 24 0z" fill="#8A4B3A" opacity="0"/>
+          <path id="b-sweat" d="M140 104q-10 14 0 20q10-6 0-20z" fill="#8CC8DE" opacity="0"/>
+          <!-- arm scratching the back of the head -->
+          <g id="b-arm-scratch" opacity="0">
+            <path d="M238 350C278 290 266 210 228 176" stroke="#3E5C76" stroke-width="40" stroke-linecap="round" fill="none"/>
+            <circle cx="226" cy="166" r="23" fill="#EDC3A0"/>
+          </g>
+          <!-- arm holding the card out toward the cashier -->
+          <g id="b-arm-card" opacity="0">
+            <path d="M86 370C46 356 30 320 36 286" stroke="#3E5C76" stroke-width="40" stroke-linecap="round" fill="none"/>
+            <!-- after paying, the coffee takes the card's place in the hand -->
+            <g id="b-cup" opacity="0">
+              <path d="M22 186c-6-9 6-13 0-24M40 186c-6-9 6-13 0-24" stroke="#B8A995" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <rect x="4" y="192" width="66" height="14" rx="4" fill="#F3F0EB"/>
+              <path d="M8 202h58l-7 62a8 8 0 0 1-8 7H23a8 8 0 0 1-8-7z" fill="#fff"/>
+              <rect x="11" y="222" width="52" height="24" fill="#D42A2A"/>
+            </g>
+            <g id="b-card" transform="rotate(-8 30 240)">
+              <rect x="6" y="196" width="50" height="70" rx="6" fill="#fff" stroke="#E4DCD2" stroke-width="2"/>
+              <rect x="6" y="246" width="50" height="20" rx="4" fill="#D42A2A"/>
+              <rect x="14" y="214" width="34" height="6" rx="3" fill="#1D1A18"/><rect x="18" y="226" width="26" height="5" rx="2.5" fill="#9A918A"/>
+            </g>
+            <circle cx="38" cy="272" r="23" fill="#EDC3A0"/>
+          </g>
+        </svg>
+      </div>
+
+      <p class="thought" data-sc-cue="0.34 0.52 0.2 0.2">
+        <b aria-hidden="true">? ? ?</b>
+        Kartla ödemek istiyorum… Bunu Lehçe nasıl söylerim?
+      </p>
+
+      <!-- The peak: the card that gives the buyer the words. -->
+      <div class="holder" id="holder">
+        <div data-sc-tilt="7">
+          <article class="pcard" aria-label="Kart: Kartą, proszę. Okunuşu: Kartom, proşe. Anlamı: Kartla, lütfen.">
+            <div class="pcard__head">
+              <span class="pcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M9 3v3M13 3v3"/></svg></span>
+              <span class="pcard__cat">Kafe</span>
+            </div>
+            <div class="pcard__rule"></div>
+            <div class="pcard__pl" aria-hidden="true">
+              <b>Kartą, proszę.</b>
+              <span>Kartom, proşe.</span>
+            </div>
+            <div class="pcard__az" aria-hidden="true">Kartla, lütfen.</div>
+          </article>
+        </div>
+      </div>
+
+      <div class="scrim-left" id="scrim" aria-hidden="true"></div>
+      <div class="story">
+        <div class="beat" data-sc-cue="0 0.13 0">
+          <span class="kicker">Varşova · 08:47</span>
+          <h1 class="sc-display sc-display--lg">Sadece bir kahve istiyordun.</h1>
+          <p>Sıra sana geldi. Kasiyer gülümsüyor ve Lehçe bir şey soruyor.</p>
+        </div>
+        <div class="beat" data-sc-cue="0.14 0.30">
+          <h2 class="sc-display sc-display--lg">Soru çok basit.</h2>
+          <p>Ama onu ilk kez canlı duyuyorsun: hızlı, aksanlı, üstelik arkanda sıra var.</p>
+        </div>
+        <div class="beat" data-sc-cue="0.30 0.51">
+          <h2 class="sc-display sc-display--lg">Ve beynin donuyor.</h2>
+          <p>Cevabı biliyorsun ama Lehçe söyleyemiyorsun. Arkanda da sıra bekliyor.</p>
+        </div>
+        <div class="beat" data-sc-cue="0.55 0.79">
+          <h2 class="sc-display sc-display--lg">Cebinden bir kart çıkarıyorsun.</h2>
+          <p>Lehçe cümle, okunuşu ve Türkçe anlamı. Bir bakış yeterli.</p>
+        </div>
+        <div class="beat" data-sc-cue="0.80 0.90">
+          <h2 class="sc-display sc-display--lg">Ve kahven artık elinde.</h2>
+          <p>Kimse beklemedi. Sen de susmadın.</p>
+        </div>
+      </div>
+
+      <div class="fade-close" id="fade" aria-hidden="true"></div>
+
+      <div class="close" id="order">
+        <div class="close__copy">
+          <span class="sc-label">Polish Survival Cards</span>
+          <h2 class="sc-display">Bir dahaki sefere cevap cebinde olacak.</h2>
+          <p>Restoranda, doktorda, kiralık evde: Polonya'da günlük hayat için hazır cümleler. Lehçe, okunuşu ve anlamıyla.</p>
+          <a class="btn" href="#order" data-sc-magnet="0.2">Sipariş ver</a>
+        </div>
+        <div class="table" aria-label="Kart seti ve üç örnek kart">
+          <div class="box" aria-hidden="true">
+            <b>POLISH</b><em>SURVIVAL CARDS</em><hr><small>Polonya'da günlük hayat için</small>
+            <svg viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M0 70V40h14V28h8v12h12V18h6v-8h4v8h6v22h16V30h10v-8h3v8h10v10h18V24h8V8h2v16h8v16h14V34h12v6h14V26h10v14h12v30z" fill="#D42A2A"/><path d="M0 70V54h200v16z" fill="#C02323"/></svg>
+          </div>
+          <div class="fan">
+            <article class="pcard c1">
+              <div class="pcard__head"><span class="pcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M9 3v6M5 3v6M17 21V3c-2 1-3 4-3 8h3"/></svg></span><span class="pcard__cat">Restoran</span></div>
+              <div class="pcard__rule"></div>
+              <div class="pcard__pl"><b>Stolik dla dwóch, proszę.</b><span>Stolik dla dvuh, proşe.</span></div>
+              <div class="pcard__az">İki kişilik masa, lütfen.</div>
+            </article>
+            <article class="pcard c2">
+              <div class="pcard__head"><span class="pcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z"/></svg></span><span class="pcard__cat">Doktor</span></div>
+              <div class="pcard__rule"></div>
+              <div class="pcard__pl"><b>Potrzebuję pomocy.</b><span>Potşebuye pomotsı.</span></div>
+              <div class="pcard__az">Yardıma ihtiyacım var.</div>
+            </article>
+            <article class="pcard c3">
+              <div class="pcard__head"><span class="pcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3l9 8h-3v9h-4.5v-5.5h-3V20H6v-9H3z"/></svg></span><span class="pcard__cat">Ev</span></div>
+              <div class="pcard__rule"></div>
+              <div class="pcard__pl"><b>Ile wynosi czynsz?</b><span>İle vınoşi çınş?</span></div>
+              <div class="pcard__az">Kira ne kadar?</div>
+            </article>
+          </div>
+        </div>
+      </div>
+      <footer class="foot" id="foot">
+        <span>Polish Survival Cards · Polonya'da günlük hayat için</span>
+        <span>Kartlar örnektir; setteki cümleler farklı olabilir.</span>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+/* Page script: the camera, the buyer, and the card. Driven only by the --sc-p
+   the engine publishes on the act. The engine is untouched. */
+(function () {
+  var act = document.getElementById('cafe');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var bg = $('L-bg'), mid = $('L-mid'), fg = $('L-fg'), cam = $('cam');
+  var veil = $('veil'), holder = $('holder'), fade = $('fade'), scrim = $('scrim');
+  var closeEl = $('order'), foot = $('foot'), herGloss = $('her-gloss');
+  var mFlat = $('mouth-flat'), mSmile = $('mouth-smile');
+  var cup = $('cup'), termOk = $('term-ok'), termText = $('term-text');
+  var buyer = $('buyer'), bQ = $('b-q'), bSweat = $('b-sweat');
+  var bBrow = $('b-brow'), bBrowUp = $('b-brow-up');
+  var bMouth = $('b-mouth'), bWave = $('b-mouth-wave'), bTalk = $('b-mouth-talk');
+  var bScratch = $('b-arm-scratch'), bCard = $('b-arm-card');
+  var bCardOnly = $('b-card'), bCup = $('b-cup');
+
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ramp(p, a, b) { return clamp((p - a) / (b - a)); }
+  function ease(t) { return t * t * (3 - 2 * t); }
+  function op(el, v) { el.setAttribute('opacity', v.toFixed(3)); }
+
+  function frame(now) {
+    var p = parseFloat(getComputedStyle(act).getPropertyValue('--sc-p')) || 0;
+
+    var push = ease(ramp(p, 0.02, 0.30));          // walk up to the counter
+    var enter = ease(ramp(p, 0.22, 0.32));         // the buyer comes into frame
+    var confused = ease(ramp(p, 0.31, 0.37)) * (1 - ease(ramp(p, 0.50, 0.56)));
+    var holding = ease(ramp(p, 0.52, 0.58));
+    var cardIn = ease(ramp(p, 0.50, 0.62));
+    var cardOut = ease(ramp(p, 0.76, 0.82));
+    var talk = ease(ramp(p, 0.785, 0.80)) * (1 - ease(ramp(p, 0.86, 0.89)));
+    var done = ease(ramp(p, 0.80, 0.86));
+    var close = ease(ramp(p, 0.89, 0.95));
+
+    // Camera: in to the counter, back out for the order. The room goes quiet
+    // and grey while the buyer is stuck, so the eye goes to the buyer.
+    var z = 1 + push * 0.32 - close * 0.22;
+    if (!reduce) {
+      bg.style.transform = 'scale(' + (1 + (z - 1) * 0.55) + ')';
+      mid.style.transform = 'scale(' + z + ')';
+      fg.style.transform = 'translate3d(0,' + (push * 3 - close * 2) + '%,0) scale(' + (1 + (z - 1) * 1.45) + ')';
+    }
+    cam.style.filter = confused > 0.01 ? 'saturate(' + (1 - confused * 0.7).toFixed(2) + ') brightness(' + (1 - confused * 0.08).toFixed(2) + ')' : 'none';
+    veil.style.opacity = (confused * 0.4).toFixed(3);
+
+    // The buyer.
+    buyer.style.opacity = (enter * (1 - close)).toFixed(3);
+    if (!reduce) {
+      var fidget = confused * Math.sin(now / 380) * 1.6;
+      buyer.style.transform = 'translate3d(' + ((1 - enter) * 18) + '%,0,0) rotate(' + fidget.toFixed(2) + 'deg)';
+      bQ.setAttribute('transform', 'translate(0 ' + (Math.sin(now / 300) * 4 * confused).toFixed(1) + ')');
+    }
+    op(bQ, confused); op(bSweat, confused);
+    op(bBrowUp, confused); op(bBrow, 1 - confused);
+    op(bScratch, confused); op(bCard, holding);
+    op(bWave, confused); op(bTalk, Math.max(talk, done * (1 - close)));
+    op(bMouth, clamp(1 - confused - Math.max(talk, done)));
+
+    // The card comes out of the pocket and fills the view.
+    var y = (1 - cardIn) * 110 + cardOut * 30;
+    holder.style.opacity = (cardIn * (1 - cardOut)).toFixed(3);
+    holder.style.transform = reduce ? 'none' : 'translate3d(0,' + y + '%,0) rotate(' + ((1 - cardIn) * -10) + 'deg)';
+    herGloss.style.opacity = ease(ramp(p, 0.62, 0.70)).toFixed(3);
+
+    // The exchange completes.
+    op(mSmile, done); op(mFlat, 1 - done);
+    op(termOk, done); op(termText, 1 - done);
+    var swap = ease(ramp(p, 0.83, 0.87));   // card goes back, coffee arrives in hand
+    op(bCardOnly, 1 - swap); op(bCup, swap);
+
+    // The order: same counter, veiled, the deck on top.
+    fade.style.opacity = (close * 0.9).toFixed(3);
+    scrim.style.opacity = (1 - close).toFixed(3);
+    closeEl.style.opacity = foot.style.opacity = close.toFixed(3);
+    closeEl.style.visibility = foot.style.visibility = close > 0.02 ? 'visible' : 'hidden';
+    closeEl.style.transform = reduce ? 'none' : 'translate3d(0,' + ((1 - close) * 24) + 'px,0)';
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
