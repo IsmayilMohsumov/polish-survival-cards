@@ -320,12 +320,16 @@
               <path d="M650 760c0-150 60-250 150-250s150 100 150 250z" fill="#2E3A39"/>
               <path d="M735 560h130l20 200H715z" fill="#F3F0EB" opacity=".14"/>
               <rect x="776" y="460" width="48" height="60" rx="16" fill="#E3B48F"/>
+              <!-- in profile, looking right at the buyer -->
               <circle cx="800" cy="400" r="66" fill="#EBC09B"/>
-              <path d="M734 398c-4-58 30-96 70-96 44 0 74 36 66 92-18-30-46-44-74-46-24 0-46 18-62 50z" fill="#3B2A22"/>
-              <path d="M862 360c22 10 34 40 26 74l-16-6c4-24 0-46-10-68z" fill="#3B2A22"/>
-              <circle cx="778" cy="410" r="6" fill="#2A2624"/><circle cx="826" cy="410" r="6" fill="#2A2624"/>
-              <path id="mouth-flat" d="M786 442h30" stroke="#8A4B3A" stroke-width="5" stroke-linecap="round" fill="none"/>
-              <path id="mouth-smile" d="M782 438q19 18 38 0" stroke="#8A4B3A" stroke-width="5" stroke-linecap="round" fill="none" opacity="0"/>
+              <path d="M862 386q24 20 0 38z" fill="#EBC09B"/>
+              <ellipse cx="784" cy="412" rx="11" ry="15" fill="#DDA982"/>
+              <path d="M736 420c-14-70 20-118 76-118c40 0 62 22 58 54c-26-18-60-22-86-10c-16 8-24 30-26 58z" fill="#3B2A22"/>
+              <path d="M740 372c-32 8-46 46-32 84l18-4c-8-28-2-56 16-64z" fill="#3B2A22"/>
+              <path d="M826 384l26-4" stroke="#3B2A22" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="842" cy="404" r="6" fill="#2A2624"/>
+              <path id="mouth-flat" d="M840 444h18" stroke="#8A4B3A" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <path id="mouth-smile" d="M834 438q13 15 27 0" stroke="#8A4B3A" stroke-width="5" stroke-linecap="round" fill="none" opacity="0"/>
               <!-- name tag -->
               <rect x="840" y="590" width="56" height="20" rx="4" fill="#FFFFFF"/><rect x="846" y="597" width="30" height="6" rx="3" fill="#D42A2A"/>
             </g>
@@ -423,7 +427,7 @@
 
       <p class="thought" data-sc-cue="0.34 0.52 0.2 0.2">
         <b aria-hidden="true">? ? ?</b>
-        Kartla ödemek istiyorum… Bunu Lehçe nasıl söylerim?
+        Lehçe nasıl söylenir?
       </p>
 
       <!-- The peak: the card that gives the buyer the words. -->
@@ -446,26 +450,17 @@
 
       <div class="scrim-left" id="scrim" aria-hidden="true"></div>
       <div class="story">
-        <div class="beat" data-sc-cue="0 0.13 0">
-          <span class="kicker">Varşova · 08:47</span>
-          <h1 class="sc-display sc-display--lg">Sadece bir kahve istiyordun.</h1>
-          <p>Sıra sana geldi. Kasiyer gülümsüyor ve Lehçe bir şey soruyor.</p>
+        <div class="beat" data-sc-cue="0 0.14 0">
+          <h1 class="sc-display sc-display--lg">Sadece bir kahve istiyorsun.</h1>
         </div>
-        <div class="beat" data-sc-cue="0.14 0.30">
-          <h2 class="sc-display sc-display--lg">Soru çok basit.</h2>
-          <p>Ama onu ilk kez canlı duyuyorsun: hızlı, aksanlı, üstelik arkanda sıra var.</p>
+        <div class="beat" data-sc-cue="0.15 0.31">
+          <h2 class="sc-display sc-display--lg">Sıradasın. Lehçe cevap vermen lazım.</h2>
         </div>
-        <div class="beat" data-sc-cue="0.30 0.51">
-          <h2 class="sc-display sc-display--lg">Ve beynin donuyor.</h2>
-          <p>Cevabı biliyorsun ama Lehçe söyleyemiyorsun. Arkanda da sıra bekliyor.</p>
+        <div class="beat" data-sc-cue="0.32 0.50">
+          <h2 class="sc-display sc-display--lg">Ve aklına hiçbir şey gelmiyor.</h2>
         </div>
-        <div class="beat" data-sc-cue="0.55 0.79">
-          <h2 class="sc-display sc-display--lg">Cebinden bir kart çıkarıyorsun.</h2>
-          <p>Lehçe cümle, okunuşu ve Türkçe anlamı. Bir bakış yeterli.</p>
-        </div>
-        <div class="beat" data-sc-cue="0.80 0.90">
-          <h2 class="sc-display sc-display--lg">Ve kahven artık elinde.</h2>
-          <p>Kimse beklemedi. Sen de susmadın.</p>
+        <div class="beat" data-sc-cue="0.81 0.90">
+          <h2 class="sc-display sc-display--lg">Ve kahven elinde.</h2>
         </div>
       </div>
 
@@ -474,8 +469,8 @@
       <div class="close" id="order">
         <div class="close__copy">
           <span class="sc-label">Polish Survival Cards</span>
-          <h2 class="sc-display">Bir dahaki sefere cevap cebinde olacak.</h2>
-          <p>Restoranda, doktorda, kiralık evde: Polonya'da günlük hayat için hazır cümleler. Lehçe, okunuşu ve anlamıyla.</p>
+          <h2 class="sc-display">Cevap artık cebinde.</h2>
+          <p>Polonya'da günlük hayat için hazır cümleler.</p>
           <a class="btn" href="#order" data-sc-magnet="0.2">Sipariş ver</a>
         </div>
         <div class="table" aria-label="Kart seti ve üç örnek kart">
@@ -542,7 +537,7 @@
     var p = parseFloat(getComputedStyle(act).getPropertyValue('--sc-p')) || 0;
 
     var push = ease(ramp(p, 0.02, 0.30));          // walk up to the counter
-    var enter = ease(ramp(p, 0.22, 0.32));         // the buyer comes into frame
+    var enter = 1;                                  // the buyer is at the counter from the start
     var confused = ease(ramp(p, 0.31, 0.37)) * (1 - ease(ramp(p, 0.50, 0.56)));
     var holding = ease(ramp(p, 0.52, 0.58));
     var cardIn = ease(ramp(p, 0.50, 0.62));
