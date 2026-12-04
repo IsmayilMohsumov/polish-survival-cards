@@ -103,6 +103,14 @@
     font: 600 var(--sc-t-xs)/1 var(--sc-font-text); letter-spacing: var(--sc-track-wide); text-transform: uppercase; color: var(--sc-ink-soft);
   }
   .bubble--me { left: 58%; top: 38%; background: var(--sc-accent); color: var(--sc-accent-ink); border-bottom-right-radius: 6px; }
+  .bubble--me::before {
+    content: "Sen"; position: absolute; top: -1.6em; right: 4px;
+    font: 600 var(--sc-t-xs)/1 var(--sc-font-text); letter-spacing: var(--sc-track-wide); text-transform: uppercase; color: var(--sc-ink-soft);
+  }
+  .bubble--me::after {
+    content: ""; position: absolute; right: -11px; bottom: 10px;
+    border: 9px solid transparent; border-right: 0; border-left: 12px solid var(--sc-accent);
+  }
   .gloss { opacity: 0; }
 
   /* The buyer: in profile, on our side of the counter, facing the cashier. */
@@ -204,7 +212,7 @@
   /* ---------------------------------------------------------- mobile -- */
   @media (max-width: 860px) {
     .buyer { height: 58svh; right: -92px; bottom: 6svh; }
-    .thought { left: var(--sc-gutter); top: 45svh; max-width: 58vw; font-size: var(--sc-t-base); padding: var(--sc-3) var(--sc-4); }
+    .thought { left: auto; right: 104px; top: 51svh; max-width: calc(100vw - 104px - var(--sc-gutter)); font-size: var(--sc-t-base); padding: var(--sc-3) var(--sc-4); }
     .thought b { font-size: 1.25rem; }
     .scrim-left { background: linear-gradient(to top, color-mix(in oklab, var(--sc-canvas) 97%, transparent) 0%, color-mix(in oklab, var(--sc-canvas) 90%, transparent) 30%, transparent 46%); }
     .story { top: auto; bottom: 28px; translate: none; width: auto; right: var(--sc-gutter); height: 34svh; }
@@ -214,19 +222,19 @@
     .cam, .layer { transform-origin: 50% 34%; }
     .bubble { font-size: 1.15rem; padding: 10px 16px; }
     .bubble--her { left: auto; right: 14px; top: 13svh; }
-    .bubble--me { left: var(--sc-gutter); top: 47svh; }
+    .bubble--me { left: auto; right: 104px; top: 52svh; }
     .holder { left: 50%; width: min(56vw, 230px); bottom: auto; top: 22svh; }
     .close { grid-template-columns: 1fr; align-content: start; gap: var(--sc-5); padding-top: 76px; padding-bottom: 56px; }
     .close h2 { font-size: clamp(1.9rem, 1.3rem + 3vw, 2.6rem); }
     .close p { font-size: var(--sc-t-base); }
-    .table { height: 46svh; }
+    .table { height: 52svh; }
     /* Phone: the box sits back and small, the cards come forward and get the width. */
     .box { width: min(38%, 16svh); left: 6%; padding: 8% 7% 0; box-shadow: 6px 9px 0 -3px #C02323, var(--sc-e2); }
     .box b { font-size: 1.5rem; }
     .box em { font-size: .9rem; }
     .box hr { margin: 8px 0 6px; }
     .box small { font-size: .62rem; }
-    .fan { width: 94%; right: 3%; height: 62%; }
+    .fan { width: 94%; right: 3%; height: 60%; }
     .fan .pcard { width: 34.5%; }
     .fan .c1 { left: 0; rotate: -6deg; }
     .fan .c2 { left: 32.75%; rotate: 0deg; bottom: 5%; }
