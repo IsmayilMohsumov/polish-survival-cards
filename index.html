@@ -260,9 +260,10 @@
             <rect width="1600" height="1000" fill="#EDE7DF"/>
             <rect y="0" width="1600" height="70" fill="#E4DDD3"/>
             <!-- window -->
-            <rect x="70" y="120" width="460" height="470" rx="6" fill="#FFFFFF"/>
-            <rect x="88" y="138" width="424" height="434" fill="#DCE7EC"/>
-            <g fill="#C3D3DA">
+            <defs><clipPath id="win"><rect x="88" y="138" width="304" height="434"/></clipPath></defs>
+            <rect x="70" y="120" width="340" height="470" rx="6" fill="#FFFFFF"/>
+            <rect x="88" y="138" width="304" height="434" fill="#DCE7EC"/>
+            <g fill="#C3D3DA" clip-path="url(#win)"><g transform="translate(-50 0)">
               <rect x="110" y="420" width="60" height="152"/><rect x="180" y="380" width="44" height="192"/>
               <rect x="235" y="440" width="70" height="132"/>
               <!-- Palace of Culture silhouette -->
@@ -270,9 +271,9 @@
               <rect x="350" y="220" width="36" height="60"/><rect x="364" y="170" width="8" height="56"/>
               <rect x="300" y="430" width="136" height="142"/>
               <rect x="445" y="400" width="50" height="172"/>
-            </g>
-            <rect x="296" y="138" width="10" height="434" fill="#FFFFFF"/>
-            <rect x="88" y="352" width="424" height="10" fill="#FFFFFF"/>
+            </g></g>
+            <rect x="236" y="138" width="10" height="434" fill="#FFFFFF"/>
+            <rect x="88" y="352" width="304" height="10" fill="#FFFFFF"/>
             <!-- pendant lamps -->
             <g>
               <line x1="660" y1="0" x2="660" y2="150" stroke="#2A2624" stroke-width="3"/>
@@ -289,15 +290,15 @@
               <g fill="#8C7A68"><rect x="890" y="270" width="44" height="30" rx="5"/><rect x="620" y="370" width="50" height="40" rx="5"/><rect x="930" y="362" width="52" height="48" rx="5"/></g>
               <g fill="#1E8378"><circle cx="870" cy="392" r="18"/></g>
             </g>
-            <!-- menu board -->
-            <rect x="1070" y="110" width="430" height="330" rx="10" fill="#2A2624"/>
-            <g font-family="Archivo, sans-serif" fill="#F3F0EB">
-              <text x="1110" y="175" font-size="40" font-weight="800" letter-spacing="2">KAWA</text>
-              <g font-size="25" font-weight="500" fill="#D9D2C8">
-                <text x="1110" y="230">Espresso</text><text x="1110" y="272">Americano</text>
-                <text x="1110" y="314">Latte</text><text x="1110" y="356">Cappuccino</text><text x="1110" y="398">Flat white</text>
+            <!-- menu board: small and quiet, it is scenery -->
+            <rect x="430" y="180" width="150" height="170" rx="8" fill="#E5DED4"/>
+            <g font-family="Archivo, sans-serif" fill="#9A8E82">
+              <text x="448" y="214" font-size="20" font-weight="800" letter-spacing="1">KAWA</text>
+              <line x1="448" y1="224" x2="562" y2="224" stroke="#D9A5A0" stroke-width="2"/>
+              <g font-size="14" font-weight="500" fill="#A89D92">
+                <text x="448" y="250">Espresso</text><text x="448" y="274">Americano</text>
+                <text x="448" y="298">Latte</text><text x="448" y="322">Cappuccino</text>
               </g>
-              <line x1="1110" y1="192" x2="1460" y2="192" stroke="#D42A2A" stroke-width="3"/>
             </g>
             <!-- plant -->
             <g><rect x="1510" y="520" width="56" height="70" rx="6" fill="#FFFFFF"/><path d="M1538 520c-30-60-10-110 0-130 10 20 30 70 0 130z M1538 520c-50-30-60-70-58-90 20 8 50 40 58 90z M1538 520c50-30 60-70 58-90-20 8-50 40-58 90z" fill="#1E8378"/></g>
